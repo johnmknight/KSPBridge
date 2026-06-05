@@ -66,6 +66,11 @@ namespace KSPBridge.Telemetry
                 new EncounterProducer(),
                 new PerformanceProducer(),
 
+                // Cockpit basics the telemetry audit found missing: MET/UT,
+                // lat/lon, above-ground (radar) altitude, vertical/horizontal
+                // speed. 5 Hz. Closes the gauge gaps a glass cockpit needs.
+                new FlightProducer(),
+
                 // Target-vessel telemetry. Each of these publishes only
                 // when the active vessel has a vessel-bearing target
                 // selected; otherwise their Build() returns null and the

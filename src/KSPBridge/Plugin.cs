@@ -44,6 +44,11 @@ namespace KSPBridge
         // per-topic payloads when in the flight scene.
         private TelemetryScheduler _scheduler;
 
+        // Mission-event emitter. Hooks GameEvents and publishes discrete
+        // events to the sibling ksp/event/* tree (liftoff, staging, orbit,
+        // landing, SOI) for PAO / ArtemisOps / MOCR consoles.
+        private Events.EventEmitter _eventEmitter;
+
         /// <summary>
         /// Awake runs once immediately after the MonoBehaviour is created,
         /// before any Start() calls. This is the right place to register
@@ -80,6 +85,10 @@ namespace KSPBridge
             // scheduler is scene-aware and silently idles outside flight.
             _scheduler = new TelemetryScheduler(_bridge, this);
             _scheduler.Start();
+
+            // Mission events: hook GameEvents and publish to ksp/event/*.
+            _eventEmitter = new Events.EventEmitter(_bridge, _settings);
+            _eventEmitter.Start();
         }
 
         /// <summary>
@@ -100,6 +109,8 @@ namespace KSPBridge
         public void OnDestroy()
         {
             CancelInvoke(nameof(HeartbeatTick));
+            _eventEmitter?.Stop();
+            _eventEmitter = null;
             _scheduler?.Stop();
             _scheduler = null;
             _bridge?.Dispose();

@@ -1,0 +1,115 @@
+== OperationException
+   fields: 
+   methods: 
+== Operation
+   fields: 
+   methods: GetErrorMessage GetName DoParametersGUI MakeNodes GetAvailableOperations 
+== OperationAdvancedTransfer
+   fields: maxArrivalTime 
+   methods: GetName DoParametersGUI 
+== OperationApoapsis
+   fields: NewApA 
+   methods: GetName DoParametersGUI 
+== OperationCircularize
+   fields: 
+   methods: GetName DoParametersGUI 
+== OperationCourseCorrection
+   fields: CourseCorrectFinalPeA InterceptDistance 
+   methods: GetName DoParametersGUI 
+== OperationEccentricity
+   fields: NewEcc 
+   methods: GetName DoParametersGUI 
+== OperationEllipticize
+   fields: NewApA NewPeA 
+   methods: GetName DoParametersGUI 
+== OperationInclination
+   fields: NewInc 
+   methods: GetName DoParametersGUI 
+== OperationInterplanetaryTransfer
+   fields: WaitForPhaseAngle 
+   methods: GetName DoParametersGUI 
+== OperationKillRelVel
+   fields: 
+   methods: GetName DoParametersGUI 
+== OperationLambert
+   fields: InterceptInterval 
+   methods: GetName DoParametersGUI 
+== OperationLan
+   fields: 
+   methods: GetName DoParametersGUI 
+== OperationLongitude
+   fields: 
+   methods: GetName DoParametersGUI 
+== OperationMoonReturn
+   fields: MoonReturnAltitude 
+   methods: GetName DoParametersGUI 
+== OperationPeriapsis
+   fields: NewPeA 
+   methods: GetName DoParametersGUI 
+== OperationPlane
+   fields: 
+   methods: GetName DoParametersGUI 
+== OperationResonantOrbit
+   fields: ResonanceNumerator ResonanceDenominator 
+   methods: GetName DoParametersGUI 
+== OperationSemiMajor
+   fields: NewSma 
+   methods: GetName DoParametersGUI 
+== OperationGeneric
+   fields: Capture PlanCapture Rendezvous LagTime MinDepartureUT MaxDepartureUT Coplanar 
+   methods: GetName DoParametersGUI 
+== MechJebModuleAscentBaseAutopilot
+   fields: Status TimedLaunch CurrentMaxAoA 
+   methods: OnStart StartCountdown OnFixedUpdate Drive 
+== MechJebModuleAscentClassicAutopilot
+   fields: 
+   methods: VerticalAscentEnd FlightPathAngle 
+== MechJebModuleAscentPVGAutopilot
+   fields: 
+   methods: Drive 
+== MechJebModuleAscentSettings
+   fields: PitchStartVelocity PitchRate DesiredApoapsis DesiredAttachAlt DesiredAttachAltFixed DesiredFPA DynamicPressureTrigger StagingTrigger AttachAltFlag StagingTriggerFlag TurnStartAltitude TurnStartVelocity AscentTypeInteger DesiredOrbitAltitude DesiredInclination DesiredLan CorrectiveSteering CorrectiveSteeringGain ForceRoll VerticalRoll TurnRoll AutodeploySolarPanels AutoDeployAntennas SkipCircularization RollAltitude _autostage LimitAoA MaxAoA AOALimitFadeoutPressure LimitingAoA LimitQa LimitQaEnabled LaunchPhaseAngle LaunchLANDifference WarpCountDown TurnEndAltitude TurnEndAngle TurnShapeExponent AutoPath AutoTurnPerc AutoTurnSpdFactor MinDeltaV MaxCoast MinCoast CoastBeforeFlag FixedCoast FixedCoastLength PreStageTime OptimizerPauseTime LastStage CoastStageInternal CoastStageFlag OptimizeStageFlag OptimizeStageInternal SpinupStageFlag SpinupStageInternal SpinupLeadTime SpinupAngularVelocity UnguidedStagesInternal UnguidedStagesFlag LaunchingToPlane LaunchingToRendezvous LaunchingToMatchLan LaunchingToLan OverrideWarpToPlane 
+   methods: OnFixedUpdate ApplyRODefaults 
+== MechJebModuleLandingAutopilot
+   fields: LandAtTarget TouchdownSpeed DeployGears LimitGearsStage DeployChutes LimitChutesStage RCSAdjustment DescentSpeedPolicy 
+   methods: OnStart LandAtPositionTarget LandUntargeted StopLanding Drive OnFixedUpdate ComputeCourseCorrection ControlParachutes ParachutesDeployable DecelerationEndAltitude UseAtmosphereToBrake MaxAllowedSpeed MaxAllowedSpeedAfterDt ParachuteControlInfo SetTargetKSC 
+== MechJebModuleLandingPredictions
+   fields: simDragScalar simLiftScalar simDynamicPressurePa simMach simSpeedOfSound makeAerobrakeNodes showTrajectory worldTrajectory camTrajectory deployChutes limitChutesStage decelEndAltitudeASL descentSpeedPolicy parachuteSemiDeployMultiplier runErrorSimulations aerobrakeNode noSkipToFreefall maxOrbits 
+   methods: GetResult GetErrorResult LandingSimTime OnStart OnFixedUpdate OnUpdate 
+== MechJebModuleStageStats
+   fields: DVLinearThrust EditorBody LiveSLT AltSLT Mach AtmoStats VacStats AtmoT VacT AtmoR VacR AtmoV VacV AtmoU VacU 
+   methods: OnFixedUpdate OnUpdate OnStart OnDestroy RequestUpdate 
+== MechJebModuleNodeExecutor
+   fields: Autowarp LeadTime RCSOnly KillRollRotation State 
+   methods: NextNodeBurnTime NextNodeCountdown ExecuteOneNode ExecuteAllNodes Abort Drive OnFixedUpdate 
+== MechJebModuleRCSBalancer
+   fields: smartTranslation overdrive advancedOptions overdriveScale tuningParamFactorTorque tuningParamFactorTranslate tuningParamFactorWaste calcPrecision 
+   methods: RCSBalancerInfoItem ResetThrusterForces GetThrottles UpdateTuningParameters GetCalculationTime Drive 
+== MechJebModuleRCSController
+   fields: targetVelocity pid conserveFuel conserveThreshold Tf Kp Ki Kd rcsManualPID rcsThrottle rcsForRotation 
+   methods: rcsDeactivate setPIDParameters PIDGUI rcsAccelFactor SetTargetWorldVelocity SetWorldVelocityError SetTargetRelative Drive 
+== MechJebModuleRendezvousAutopilot
+   fields: desiredDistance maxPhasingOrbits maxClosingSpeed status 
+   methods: Drive 
+== MechJebModuleTargetController
+   fields: targetBody targetLatitude targetLongitude pickingPositionTarget 
+   methods: Set SetPositionTarget GetPositionTargetString GetPositionTargetPosition SetDirectionTarget PickPositionTargetOnMap StopPickPositionTargetOnMap Unset UpdateDirectionTarget OnStart OnFixedUpdate OnUpdate 
+== MechJebModuleThrustController
+   fields: TransSpdAct TransKillH LimitToTerminalVelocity LimitDynamicPressure MaxDynamicPressure LimitToPreventOverheats SmoothThrottle ThrottleSmoothingTime LimitToPreventFlameout LimitToPreventUnstableIgnition AutoRCSUllaging FlameoutSafetyPct ManageIntakes LimitAcceleration MaxAcceleration LimitThrottle MaxThrottle LimiterMinThrottle MinThrottle DifferentialThrottle DifferentialThrottleDemandedTorque DifferentialThrottleSuccess ElectricThrottle ElectricThrottleLo ElectricThrottleHi Limiter TargetThrottle LastThrottle 
+   methods: LimitToMaxDynamicPressureInfoItem LimitToPreventOverheatsInfoItem LimitToPreventFlameoutInfoItem LimitToPreventUnstableIgnitionInfoItem AutoRCsUllageInfoItem LimitAccelerationInfoItem LimitThrottleInfoItem LimiterMinThrottleInfoItem DifferentialThrottleMenu LimitElectricInfoItem OnStart ThrustOff RequestActiveThrottle ThrustForDV Drive OnFixedUpdate OnUpdate 
+== MechJebModuleTranslatron
+   fields: trans_spd 
+   methods: GetName IconName SetMode PanicSwitch recursiveDecouple Drive 
+== MechJebModuleWarpController
+   fields: activateSASOnWarp useQuickWarp 
+   methods: useQuickWarpInfoItem ControlWarpButton OnUpdate OnFixedUpdate WarpToUT WarpRegularAtRate WarpPhysicsAtRate MinimumWarp 
+== MechJebModuleWarpHelper
+   fields: warpTarget leadTime warping phaseAngle 
+   methods: OnFixedUpdate IsActive GetName IconName 
+== ReentrySimulation
+   fields: MinDT 
+   methods: Release Borrow RunSimulation Log 
+== VesselState
+   fields: enginesWrappers time deltaT CoM MoI up north east forward horizontalOrbit horizontalSurface rootPartPos rotationSurface rotationVesselSurface velocityMainBodySurface orbitalVelocity orbitalPosition surfaceVelocity angularVelocity angularMomentum radialPlus radialPlusSurface normalPlus normalPlusSurface gravityForce localg speedOrbital speedSurface speedVertical speedSurfaceHorizontal speedOrbitHorizontal vesselHeading vesselPitch vesselRoll altitudeASL altitudeTrue surfaceAltitudeASL orbitApA orbitPeA orbitPeriod orbitTimeToAp orbitTimeToPe orbitLAN orbitArgumentOfPeriapsis orbitInclination orbitEccentricity orbitSemiMajorAxis celestialLongitude latitude longitude AoA AoS displacementAngle angularVelocityAvg radius mass thrustVectorLastFrame thrustVectorMaxThrottle thrustVectorMinThrottle thrustForward maxEngineResponseTime rcsThrust throttleLimit throttleFixedLimit CoT DoT CoTScalar pureDragV pureDrag pureLiftV pureLift drag dragUp lift liftUp CoL CoLScalar mach speedOfSound dragCoef areaDrag atmosphericDensity atmosphericDensityGrams maxDynamicPressure dynamicPressure intakeAir intakeAirAllIntakes intakeAirNeeded intakeAirAtMax angleToPrograde freeMolecularAerothermalFlux rcsThrustAvailable rcsTorqueAvailable torqueAvailable torqueReactionSpeed torqueWeightedExponentialResponseDelay torqueWeightedLinearResponseDelay torqueResponseSpeed torqueReactionWheel torqueControlSurface torqueGimbal torqueOthers torqueDiffThrottle parachutes parachuteDeployed resources mainBody vesselStatePartExtensions vesselStatePartModuleExtensions LastSuicideBurnRadius LastSuicideBurnDt TerminalVelocityCall 
+   methods: DebugString InitReflection Update RCSTranslation RCSTorque TorqueCompare TerminalVelocity TerminalVelocityStockKSP TerminalVelocityFAR ThrustAccel HeadingFromDirection 
+

@@ -169,6 +169,25 @@ namespace KSPBridge.Mqtt
             _ = _client.EnqueueAsync(msg);
         }
 
+        /// <summary>
+        /// Enqueue a payload on an ABSOLUTE topic (NOT under the telemetry prefix). Used by the
+        /// <see cref="Events.EventEmitter"/> to publish mission events to the sibling <c>ksp/event/*</c>
+        /// tree rather than <c>{prefix}/...</c>. Fire-and-forget, same threading guarantees as Publish.
+        /// </summary>
+        public void PublishRaw(string fullTopic, string jsonPayload, bool retain = false)
+        {
+            if (_client == null) return;
+
+            var msg = new MqttApplicationMessageBuilder()
+                .WithTopic(fullTopic)
+                .WithPayload(Encoding.UTF8.GetBytes(jsonPayload))
+                .WithRetainFlag(retain)
+                .WithQualityOfServiceLevel(MqttQualityOfServiceLevel.AtLeastOnce)
+                .Build();
+
+            _ = _client.EnqueueAsync(msg);
+        }
+
         // Build a minimal JSON status payload by hand — JsonUtility can't
         // serialise primitive bools cleanly into a {} root, and we want zero
         // allocations / dependencies for this hot path.

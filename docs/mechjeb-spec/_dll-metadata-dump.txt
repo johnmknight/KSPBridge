@@ -1,0 +1,515 @@
+ENUM UnityToolbag.FutureState
+    Pending = 0
+    Processing = 1
+    Success = 2
+    Error = 3
+ENUM MuMech.Pass
+    LOCAL = 1
+    TYPE = 2
+    GLOBAL = 4
+ENUM MuMech.TimeReference
+    COMPUTED = 0
+    X_FROM_NOW = 1
+    APOAPSIS = 2
+    PERIAPSIS = 3
+    ALTITUDE = 4
+    EQ_ASCENDING = 5
+    EQ_DESCENDING = 6
+    REL_ASCENDING = 7
+    REL_DESCENDING = 8
+    CLOSEST_APPROACH = 9
+    EQ_HIGHEST_AD = 10
+    EQ_NEAREST_AD = 11
+    REL_HIGHEST_AD = 12
+    REL_NEAREST_AD = 13
+CLASS MuMech.MechJebModuleAirplaneAutopilot  (public instance fields)
+    HeadingHoldEnabled
+    AltitudeHoldEnabled
+    VertSpeedHoldEnabled
+    RollHoldEnabled
+    SpeedHoldEnabled
+    AltitudeTarget
+    HeadingTarget
+    RollTarget
+    SpeedTarget
+    VertSpeedTarget
+    BankAngle
+    AccKp
+    AccKi
+    AccKd
+    PitKp
+    PitKi
+    PitKd
+    RolKp
+    RolKi
+    RolKd
+    YawKp
+    YawKi
+    YawKd
+    YawLimit
+    RollLimit
+    PitchDownLimit
+    PitchUpLimit
+    AccelerationPIDController
+    PitchPIDController
+    RollPIDController
+    YawPIDController
+    AErr
+    CurAcc
+    Spd
+    CurrYaw
+    PitchErr
+    RollErr
+    YawErr
+    PitchAct
+    RollAct
+    YawAct
+    RealVertSpeedTarget
+    RealPitchTarget
+    RealRollTarget
+    RealYawTarget
+    RealAccelerationTarget
+ENUM MuMech.AscentType
+    CLASSIC = 0
+    PVG = 1
+CLASS MuMech.MechJebModuleAscentSettings  (public instance fields)
+    PitchStartVelocity
+    PitchRate
+    DesiredApoapsis
+    DesiredAttachAlt
+    DesiredAttachAltFixed
+    DesiredFPA
+    DynamicPressureTrigger
+    StagingTrigger
+    AttachAltFlag
+    StagingTriggerFlag
+    TurnStartAltitude
+    TurnStartVelocity
+    AscentTypeInteger
+    DesiredOrbitAltitude
+    DesiredInclination
+    DesiredLan
+    CorrectiveSteering
+    CorrectiveSteeringGain
+    ForceRoll
+    VerticalRoll
+    TurnRoll
+    AutodeploySolarPanels
+    AutoDeployAntennas
+    SkipCircularization
+    RollAltitude
+    _autostage
+    LimitAoA
+    MaxAoA
+    AOALimitFadeoutPressure
+    LimitingAoA
+    LimitQa
+    LimitQaEnabled
+    LaunchPhaseAngle
+    LaunchLANDifference
+    WarpCountDown
+    TurnEndAltitude
+    TurnEndAngle
+    TurnShapeExponent
+    AutoPath
+    AutoTurnPerc
+    AutoTurnSpdFactor
+    MinDeltaV
+    MaxCoast
+    MinCoast
+    CoastBeforeFlag
+    FixedCoast
+    FixedCoastLength
+    PreStageTime
+    OptimizerPauseTime
+    LastStage
+    CoastStageInternal
+    CoastStageFlag
+    OptimizeStageFlag
+    OptimizeStageInternal
+    SpinupStageFlag
+    SpinupStageInternal
+    SpinupLeadTime
+    SpinupAngularVelocity
+    UnguidedStagesInternal
+    UnguidedStagesFlag
+    LaunchingToPlane
+    LaunchingToRendezvous
+    LaunchingToMatchLan
+    LaunchingToLan
+    OverrideWarpToPlane
+ENUM MuMech.AttitudeReference
+    INERTIAL = 0
+    INERTIAL_COT = 1
+    ORBIT = 2
+    ORBIT_HORIZONTAL = 3
+    SURFACE_NORTH = 4
+    SURFACE_NORTH_COT = 5
+    SURFACE_VELOCITY = 6
+    TARGET = 7
+    RELATIVE_VELOCITY = 8
+    TARGET_ORIENTATION = 9
+    MANEUVER_NODE = 10
+    MANEUVER_NODE_COT = 11
+    SUN = 12
+    SURFACE_HORIZONTAL = 13
+CLASS MuMech.MechJebModuleDockingAutopilot  (public instance fields)
+    status
+    speedLimit
+    rol
+    forceRol
+    overridenSafeDistance
+    overrideSafeDistance
+    overrideTargetSize
+    overridenTargetSize
+    safeDistance
+    targetSize
+    drawBoundingBox
+    dockingStep
+    zSep
+    lateralSep
+    relativeZ
+    relativeLateral
+    vesselBoundingBox
+    targetBoundingBox
+CLASS MuMech.MechJebModuleLandingAutopilot  (public instance fields)
+    LandAtTarget
+    TouchdownSpeed
+    DeployGears
+    LimitGearsStage
+    DeployChutes
+    LimitChutesStage
+    RCSAdjustment
+    DescentSpeedPolicy
+ENUM MuMech.PVGStatus
+    ENABLED = 0
+    INITIALIZED = 1
+    BURNING = 2
+    COASTING = 3
+    TERMINAL = 4
+    TERMINAL_RCS = 5
+    TERMINAL_STAGING = 6
+    FINISHED = 7
+CLASS MuMech.MechJebModuleRoverController  (public instance fields)
+    Waypoints
+    WaypointIndex
+    LoopWaypoints
+    ControlHeading
+    heading
+    ControlSpeed
+    speed
+    BrakeOnEject
+    BrakeOnEnergyDepletion
+    WarpToDaylight
+    waitingForDaylight
+    StabilityControl
+    LimitAcceleration
+    headingPID
+    speedPID
+    turnSpeed
+    terrainLookAhead
+    brakeSpeedLimit
+    hPIDp
+    hPIDi
+    hPIDd
+    sPIDp
+    sPIDi
+    sPIDd
+    speedIntAcc
+    traction
+    tractionLimit
+    wheelbases
+    headingErr
+    speedErr
+    tgtSpeed
+    etaSpeed
+CLASS MuMech.MechJebModuleSmartASS  (public instance fields)
+    mode
+    target
+    srfHdg
+    srfPit
+    srfRol
+    srfVelYaw
+    srfVelPit
+    srfVelRol
+    rol
+    advReference
+    advDirection
+    forceRol
+    forcePitch
+    forceYaw
+    autoDisableSmartASS
+CLASS MuMech.MechJebModuleSpaceplaneAutopilot  (public instance fields)
+    bEngageReverseIfAvailable
+    bBreakAsSoonAsLanded
+    runway
+    glideslope
+    approachSpeed
+    touchdownSpeed
+    maximumSafeBankAngle
+    approachState
+CLASS MuMech.MechJebModuleThrustController  (public instance fields)
+    TransSpdAct
+    TransKillH
+    LimitToTerminalVelocity
+    LimitDynamicPressure
+    MaxDynamicPressure
+    LimitToPreventOverheats
+    SmoothThrottle
+    ThrottleSmoothingTime
+    LimitToPreventFlameout
+    LimitToPreventUnstableIgnition
+    AutoRCSUllaging
+    FlameoutSafetyPct
+    ManageIntakes
+    LimitAcceleration
+    MaxAcceleration
+    LimitThrottle
+    MaxThrottle
+    LimiterMinThrottle
+    MinThrottle
+    DifferentialThrottle
+    DifferentialThrottleDemandedTorque
+    DifferentialThrottleSuccess
+    ElectricThrottle
+    ElectricThrottleLo
+    ElectricThrottleHi
+    Limiter
+    TargetThrottle
+    LastThrottle
+ENUM EditableAngle+Direction
+    NS = 0
+    EW = 1
+ENUM GuiUtils+SkinType
+    DEFAULT = 0
+    MECH_JEB1 = 1
+    COMPACT = 2
+ENUM OperationAdvancedTransfer+Mode
+    LIMITED_TIME = 0
+    PORKCHOP = 1
+ENUM MechJebAR202+LightColor
+    NEITHER = 0
+    GREEN = 1
+    RED = 2
+ENUM MechJebModuleAscentBaseAutopilot+AscentMode
+    PRELAUNCH = 0
+    ASCEND = 1
+    CIRCULARIZE = 2
+ENUM MechJebModuleAscentClassicAutopilot+AscentMode
+    VERTICAL_ASCENT = 0
+    GRAVITY_TURN = 1
+    COAST_TO_APOAPSIS = 2
+    EXIT = 3
+ENUM MechJebModuleAscentPVGAutopilot+AscentMode
+    VERTICAL_ASCENT = 0
+    PITCHPROGRAM = 1
+    ZEROLIFT = 2
+    GUIDANCE = 3
+    EXIT = 4
+ENUM InfoItem+Category
+    Orbit = 0
+    Surface = 1
+    Vessel = 2
+    Target = 3
+    Recorder = 4
+    Thrust = 5
+    Rover = 6
+    Misc = 7
+ENUM MechJebModuleDeployableController+DeployablePartState
+    RETRACTED = 0
+    EXTENDED = 1
+ENUM MechJebModuleDockingAutopilot+DockingStep
+    INIT = 0
+    WRONG_SIDE_BACKING_UP = 1
+    WRONG_SIDE_LATERAL = 2
+    WRONG_SIDE_SWITCHSIDE = 3
+    BACKING_UP = 4
+    MOVING_TO_START = 5
+    DOCKING = 6
+    OFF = 7
+ENUM MechJebModuleFlightRecorder+RecordType
+    TIME_SINCE_MARK = 0
+    CURRENT_STAGE = 1
+    ALTITUDE_ASL = 2
+    DOWN_RANGE = 3
+    SPEED_SURFACE = 4
+    SPEED_ORBITAL = 5
+    MASS = 6
+    ACCELERATION = 7
+    Q = 8
+    AO_A = 9
+    AO_S = 10
+    AO_D = 11
+    ALTITUDE_TRUE = 12
+    PITCH = 13
+    GRAVITY_LOSSES = 14
+    DRAG_LOSSES = 15
+    STEERING_LOSSES = 16
+    DELTA_V_EXPENDED = 17
+ENUM MechJebModuleMenu+WindowStat
+    HIDDEN = 0
+    MINIMIZED = 1
+    NORMAL = 2
+    OPENING = 3
+    CLOSING = 4
+ENUM MechJebModuleMenu+WindowSide
+    LEFT = 0
+    RIGHT = 1
+    TOP = 2
+    BOTTOM = 3
+ENUM MechJebModuleNodeEditor+Snap
+    PERIAPSIS = 0
+    APOAPSIS = 1
+    REL_ASCENDING = 2
+    REL_DESCENDING = 3
+    EQ_ASCENDING = 4
+    EQ_DESCENDING = 5
+ENUM MechJebModuleNodeExecutor+Mode
+    ONE_NODE = 0
+    ALL_NODES = 1
+ENUM MechJebModuleNodeExecutor+States
+    WARPALIGN = 0
+    LEAD = 1
+    BURN = 2
+    IDLE = 3
+ENUM MechJebModuleRCSController+ControlType
+    TARGET_VELOCITY = 0
+    VELOCITY_ERROR = 1
+    VELOCITY_TARGET_REL = 2
+    POSITION_TARGET_REL = 3
+ENUM MechJebModuleSmartASS+Mode
+    ORBITAL = 0
+    SURFACE = 1
+    TARGET = 2
+    ADVANCED = 3
+    AUTO = 4
+ENUM MechJebModuleSmartASS+Target
+    OFF = 0
+    KILLROT = 1
+    NODE = 2
+    SURFACE = 3
+    PROGRADE = 4
+    RETROGRADE = 5
+    NORMAL_PLUS = 6
+    NORMAL_MINUS = 7
+    RADIAL_PLUS = 8
+    RADIAL_MINUS = 9
+    RELATIVE_PLUS = 10
+    RELATIVE_MINUS = 11
+    TARGET_PLUS = 12
+    TARGET_MINUS = 13
+    PARALLEL_PLUS = 14
+    PARALLEL_MINUS = 15
+    ADVANCED = 16
+    AUTO = 17
+    SURFACE_PROGRADE = 18
+    SURFACE_RETROGRADE = 19
+    HORIZONTAL_PLUS = 20
+    HORIZONTAL_MINUS = 21
+    VERTICAL_PLUS = 22
+ENUM MechJebModuleSmartRcs+Target
+    OFF = 0
+    ZERO_RVEL = 1
+ENUM MechJebModuleSpaceplaneAutopilot+AutolandApproachState
+    START = 0
+    IAP = 1
+    FAP = 2
+    GLIDESLOPEINTERCEPT = 3
+    TOUCHDOWN = 4
+    WAITINGFORFLARE = 5
+    FLARE = 6
+    ROLLOUT = 7
+ENUM MechJebModuleSpinupController+SpinupState
+    INITIALIZED = 0
+    STARTING = 1
+    STABILIZING = 2
+    SPINUP = 3
+    FINISHED = 4
+ENUM MechJebModuleStagingController+RemoteStagingState
+    DISABLED = 0
+    WAITING_FOCUS = 1
+    FOCUS_FINISHED = 2
+ENUM MechJebModuleThrustController+DifferentialThrottleStatus
+    SUCCESS = 0
+    ALL_ENGINES_OFF = 1
+    MORE_ENGINES_REQUIRED = 2
+    SOLVER_FAILED = 3
+ENUM MechJebModuleThrustController+LimitMode
+    NONE = 0
+    TERMINAL_VELOCITY = 1
+    TEMPERATURE = 2
+    FLAMEOUT = 3
+    ACCELERATION = 4
+    THROTTLE = 5
+    DYNAMIC_PRESSURE = 6
+    MIN_THROTTLE = 7
+    ELECTRIC = 8
+    UNSTABLE_IGNITION = 9
+    AUTO_RCS_ULLAGE = 10
+ENUM MechJebModuleThrustController+TMode
+    OFF = 0
+    KEEP_ORBITAL = 1
+    KEEP_SURFACE = 2
+    KEEP_VERTICAL = 3
+    DIRECT = 4
+ENUM MechJebModuleTranslatron+AbortStage
+    OFF = 0
+    THRUSTOFF = 1
+    DECOUPLE = 2
+    BURNUP = 3
+    LAND = 4
+    LANDING = 5
+ENUM MechJebModuleWarpHelper+WarpTarget
+    Periapsis = 0
+    Apoapsis = 1
+    Node = 2
+    SoI = 3
+    Time = 4
+    PhaseAngleT = 5
+    SuicideBurn = 6
+    AtmosphericEntry = 7
+ENUM MechJebModuleWaypointWindow+WaypointMode
+    ROVER = 0
+    PLANE = 1
+ENUM MechJebModuleWaypointWindow+Pages
+    WAYPOINTS = 0
+    SETTINGS = 1
+    ROUTES = 2
+ENUM MechJebStageStatsHelper+StageData
+    KSPStage = 0
+    InitialMass = 1
+    FinalMass = 2
+    StagedMass = 3
+    BurnedMass = 4
+    Thrust = 5
+    VacInitialTWR = 6
+    VacMaxTWR = 7
+    AtmoInitialTWR = 8
+    AtmoMaxTWR = 9
+    Isp = 10
+    AtmoDeltaV = 11
+    VacDeltaV = 12
+    Time = 13
+ENUM RCSSolver+Params
+    TORQUE_X = 0
+    TORQUE_Y = 1
+    TORQUE_Z = 2
+    TRANS_X = 3
+    TRANS_Y = 4
+    TRANS_Z = 5
+    WASTE = 6
+    FUDGE = 7
+ENUM ReentrySimulation+Outcome
+    LANDED = 0
+    AEROBRAKED = 1
+    TIMED_OUT = 2
+    NO_REENTRY = 3
+    ERROR = 4
+ENUM Vector6+Direction
+    FORWARD = 0
+    BACK = 1
+    UP = 2
+    DOWN = 3
+    RIGHT = 4
+    LEFT = 5
+
