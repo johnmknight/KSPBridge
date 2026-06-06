@@ -105,6 +105,15 @@ namespace KSPBridge.Telemetry
                 new AtmosphereProducer(),
                 new StagingProducer(),
 
+                // Real pilot control state (SAS/RCS/throttle/stage/action groups),
+                // 2 Hz retained — lets a command UI reflect truth instead of the
+                // optimistic "what I commanded" guesses it had to use before.
+                new ControlStateProducer(),
+
+                // Science inventory (experiments + containers + per-experiment state),
+                // 1 Hz retained — drives the SCIENCE command panel.
+                new ScienceProducer(),
+
                 // Future producers added here — one line per topic.
             };
         }
