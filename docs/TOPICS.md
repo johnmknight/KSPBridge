@@ -116,6 +116,8 @@ converts to radians before emitting.
 | `timeToApoapsis` | number | s | — |
 | `timeToPeriapsis` | number | s | — |
 | `orbitType` | string | — | CIRCULAR / ELLIPTICAL / PARABOLIC / HYPERBOLIC, derived from `e`. |
+| `trueAnomaly` | number | rad | `Orbit.trueAnomaly` at the current UT (KSP stores it in radians). |
+| `epoch` | number | s | `Orbit.epoch`, UT of the element set. |
 | `parentRadius` | number | m | Parent body mean radius. |
 | `parentMass` | number | kg | Parent body mass. |
 
@@ -170,6 +172,73 @@ Patched-conic flight-plan summary. Reads `Vessel.patchedConicSolver.maneuverNode
 | `flightPlanComplete` | bool | — | No remaining future nodes. |
 | `nextNodeIn` | number | s | Seconds until the soonest future node. 0 if none. |
 | `nextNodeDeltaV` | number | m/s | `|DeltaV|` of the soonest future node. 0 if none. |
+
+---
+
+## `flight_plan` — 2 Hz
+
+The whole patched-conic chain the map view draws, as Keplerian elements per
+patch, plus every maneuver node. Enough to redraw the planned trajectory
+(post-burn orbits, SOI encounters, escapes) without running a solver.
+`maneuver` and `encounter` stay as the cheap summaries.
+
+| Field | Type | Units | Meaning |
+|---|---|---|---|
+| `ut` | number | s | `Planetarium.GetUniversalTime()` when sampled. |
+| `patches` | array | — | Patches in time order; `patches[0]` is the vessel's current orbit. See below. |
+| `nodes` | array | — | Maneuver nodes in time order; empty if none. See below. |
+
+### `patches[]` entry
+
+| Field | Type | Units | Meaning |
+|---|---|---|---|
+| `body` | string | — | `referenceBody.bodyName`. |
+| `startUT` | number | s | Patch start. |
+| `endUT` | number | s | Patch end. **0 = open-ended** (KSP gave no valid end; see notes). |
+| `sma` | number | m | Semi-major axis; negative for hyperbolic. |
+| `ecc` | number | — | Eccentricity. |
+| `inc` | number | rad | Inclination. |
+| `lan` | number | rad | Longitude of ascending node. |
+| `argPe` | number | rad | Argument of periapsis. |
+| `epoch` | number | s | UT at which `meanAnomalyAtEpoch` holds. |
+| `meanAnomalyAtEpoch` | number | rad | Mean anomaly at `epoch` (hyperbolic mean anomaly for `ecc` > 1). |
+| `startTransition` | string | — | `Orbit.PatchTransitionType`: INITIAL / ENCOUNTER / ESCAPE / MANEUVER. |
+| `endTransition` | string | — | FINAL / ENCOUNTER / ESCAPE / MANEUVER / IMPACT. |
+
+### `nodes[]` entry
+
+| Field | Type | Units | Meaning |
+|---|---|---|---|
+| `ut` | number | s | Burn time. |
+| `dvPrograde` | number | m/s | `ManeuverNode.DeltaV.z`. |
+| `dvNormal` | number | m/s | `ManeuverNode.DeltaV.y`. |
+| `dvRadial` | number | m/s | `ManeuverNode.DeltaV.x`, radial-**out** positive. |
+| `dv` | number | m/s | `|DeltaV|`. |
+| `patchIndex` | number | — | Index in `patches` of the post-burn orbit (`node.nextPatch`); `-1` if the solver has not produced one. |
+
+Notes, all verified against KSP 1.12.5's `Assembly-CSharp.dll`:
+
+- **Chain source.** With nodes: `PatchedConicSolver.flightPlan`. Without:
+  `vessel.orbit` → `nextPatch`, stopping at a patch with `activePatch ==
+  false` (KSP pools `Orbit` objects, so stale ones can still be linked) or
+  after a FINAL / IMPACT end. `flightPlan` is not cleared when the last
+  node is deleted, so it is only used while nodes exist.
+- **DeltaV axes.** `ManeuverGizmoBase` adds `Vector3d.right` for radial-out,
+  `.up` for normal and `.forward` for prograde; the vector-input editor
+  reads prograde from `.z`, normal from `.y`, radial from `.x`.
+- **Pre-burn patch ends at its node.** KSP stamps MANEUVER on the patch
+  before every node except the first, whose patch keeps its natural end
+  (FINAL or the SOI change it would have had) and natural `EndUT`. The
+  producer corrects the emitted copy: the patch containing each node
+  (`node.patch`) gets `endTransition` MANEUVER and `endUT` = node UT.
+- **Open ends.** KSP sets a hyperbolic post-burn patch's `EndUT` to its
+  period instead of a UT. Any `endUT` not after `startUT` is emitted as 0.
+- **Non-finite values** (NaN / ±Infinity) are emitted as 0.
+- **Positions.** To place a patch, propagate from `epoch` /
+  `meanAnomalyAtEpoch` in the frame of `body`, using KSP's element
+  convention (the same as `orbit`). The topic carries no body positions;
+  a consumer drawing an encounter patch around the Mun also needs the
+  Mun's own orbit.
 
 ---
 

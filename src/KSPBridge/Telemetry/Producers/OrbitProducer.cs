@@ -73,9 +73,20 @@ namespace KSPBridge.Telemetry.Producers
                 timeToPeriapsis = orbit.timeToPe,
                 orbitType = ClassifyOrbit(e),
 
+                // Orbit.trueAnomaly is already radians (Atan2 in
+                // Orbit.UpdateFromStateVectors); no conversion.
+                trueAnomaly = Finite(orbit.trueAnomaly),
+                epoch = Finite(orbit.epoch),
+
                 parentRadius = body.Radius,
                 parentMass = body.Mass,
             };
+        }
+
+        // JsonUtility writes NaN / Infinity as bare tokens (invalid JSON).
+        private static double Finite(double v)
+        {
+            return double.IsNaN(v) || double.IsInfinity(v) ? 0.0 : v;
         }
 
         // Classify the orbit shape from eccentricity. The thresholds are

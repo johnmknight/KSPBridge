@@ -61,6 +61,15 @@ namespace KSPBridge.Telemetry
         /// </summary>
         public string orbitType;
 
+        /// <summary>True anomaly at the current UT, radians (KSP stores it in radians).</summary>
+        public double trueAnomaly;
+        /// <summary>
+        /// Epoch of the element set, UT seconds. Together with the
+        /// elements and the parent's mass this lets a consumer propagate
+        /// the orbit itself.
+        /// </summary>
+        public double epoch;
+
         /// <summary>Parent body mean radius, metres. Convenience field.</summary>
         public double parentRadius;
         /// <summary>Parent body mass, kilograms. Convenience field.</summary>

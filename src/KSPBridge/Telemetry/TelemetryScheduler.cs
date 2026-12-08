@@ -64,6 +64,10 @@ namespace KSPBridge.Telemetry
                 new ParentBodyProducer(),
                 new ManeuverProducer(),
                 new EncounterProducer(),
+
+                // Full patched-conic chain + maneuver nodes as Keplerian
+                // elements, 2 Hz, so a console can draw the planned orbit.
+                new FlightPlanProducer(),
                 new PerformanceProducer(),
 
                 // Cockpit basics the telemetry audit found missing: MET/UT,
